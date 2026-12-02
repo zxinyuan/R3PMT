@@ -1,0 +1,21 @@
+[package]
+name = "r3pmt"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+bincode = "1"
+bulletproofs = { version = "4", features = ["yoloproofs"] }
+curve25519-dalek-ng = { version = "4", features = ["serde"] }
+rand = "0.8"
+merlin = "3"
+zeroize = { version = "1", features = ["derive"] }
+sigma_fun = { version = "0.8", default-features = false, features = ["serde"] }
+sha2 = "0.10"
+rand_chacha = "0.3"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
